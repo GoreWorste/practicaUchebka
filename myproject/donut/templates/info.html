@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Магазин пончиков</title>
+</head>
+<style>
+    body {
+    margin: 0;
+    padding: 0;
+    background: #f2f2f2;
+    color: #222222;
+    font-family: Arial, sans-serif;
+}
+
+table {
+    background: #ffffff;
+    border-collapse: collapse;
+    margin-top: 20px;
+    box-shadow: 0 0 10px #cccccc;
+}
+
+td, th {
+    padding: 14px;
+    border: 1px solid #999999;
+}
+
+h1 {
+    color: #222222;
+    margin: 10px 0;
+}
+
+h2 {
+    color: #333333;
+    margin-bottom: 15px;
+}
+
+p {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+a {
+    color: #333333;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a:hover {
+    color: #000000;
+    text-decoration: underline;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #999999;
+    margin: 20px 0;
+}
+
+button {
+    background: #444444;
+    color: #ffffff;
+    border: 1px solid #222222;
+    padding: 8px 14px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #222222;
+}
+</style>
+<body>
+
+    <table width="900" align="center" cellpadding="15">
+        <tr align="center">
+            <td><h1>Магазин пончиков</h1></td>
+        </tr>
+    </table>
+
+    <table width="900" align="center" cellpadding="10" border="1">
+        <tr align="center">
+            <td><a href="{% url 'main' %}">Главная</a></td>
+
+            <td>
+                <a href="{% url 'about' %}">О компании</a><br>
+                <a href="{% url 'contkti' %}">Контакты</a><br>
+                <a href="{% url 'weinmap' %}">Как нас найти</a>
+            </td>
+
+            <td>
+                <a href="{% url 'products' %}">Товары</a><br>
+                <a href="{% url 'category' %}">Категории</a><br>
+                <a href="{% url 'allproducts' %}">Все товары</a>
+            </td>
+
+            <td><a href="{% url 'buscket' %}">Корзина</a></td>
+        </tr>
+    </table>
+
+    <hr>
+
+    <table width="900" align="center" cellpadding="20">
+        <tr align="center">
+            <td>
+                {% block content %}
+                {% endblock %}
+            </td>
+        </tr>
+    </table>
+
+    <hr>
+
+    <table width="900" align="center" cellpadding="10">
+        <tr align="center">
+            <td>© 2026 Магазин пончиков</td>
+        </tr>
+    </table>
+
+</body>
+</html>

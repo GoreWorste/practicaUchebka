@@ -1,0 +1,10 @@
+{% extends 'info.html' %}
+
+{% block content %}
+<h2>Товары</h2>
+<p>Выберите нужный раздел:</p>
+<p>
+    <a href="{% url 'category' %}">Категории</a> |
+    <a href="{% url 'allproducts' %}">Все товары</a>
+</p>
+{% endblock %}
