@@ -3,10 +3,15 @@
 {% block content %}
 <h2>Категории</h2>
 
-<table align="center" cellpadding="10" border="1">
-    <tr><td>Классические пончики</td></tr>
-    <tr><td>Шоколадные пончики</td></tr>
-    <tr><td>Пончики с начинкой</td></tr>
-    <tr><td>Наборы пончиков</td></tr>
-</table>
+<ul>
+    {% for cat in categories %}
+        <li>
+            <a href="{% url 'category_detail' cat.pk %}">{{ cat.name }}</a>
+            <p>{{ cat.description }}</p>
+        </li>
+    {% empty %}
+        <li>Пока нет категорий</li>
+    {% endfor %}
+</ul>
+<p><a href="{% url 'category_list' %}">Управление категориями</a></p>
 {% endblock %}

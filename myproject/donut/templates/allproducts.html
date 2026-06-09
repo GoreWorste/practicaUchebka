@@ -3,26 +3,19 @@
 {% block content %}
 <h2>Все товары</h2>
 
-<table align="center" cellpadding="10" border="1">
-    <tr>
-        <th>Товар</th>
-        <th>Описание</th>
-        <th>Цена</th>
-    </tr>
-    <tr>
-        <td>Классический пончик</td>
-        <td>С сахарной глазурью</td>
-        <td>120 ₽</td>
-    </tr>
-    <tr>
-        <td>Шоколадный пончик</td>
-        <td>С шоколадной глазурью</td>
-        <td>150 ₽</td>
-    </tr>
-    <tr>
-        <td>Клубничный пончик</td>
-        <td>С клубничной начинкой</td>
-        <td>160 ₽</td>
-    </tr>
-</table>
+<ul>
+    {% for donut in donuts %}
+        <li>
+            <a href="{% url 'donut_detail' donut.pk %}">{{ donut.name }}</a>
+            <a href="{% url 'donut_update' donut.pk %}">Изменить</a>
+            {% if donut.photo %}
+            <img src="{{ donut.photo.url }}" alt="{{ donut.name }}" width="80">
+            {% endif %}
+            <p>{{ donut.description }}</p>
+            <p>Цена: {{ donut.price }} ₽</p>
+        </li>
+    {% empty %}
+        <li>Пока нет товаров</li>
+    {% endfor %}
+</ul>
 {% endblock %}

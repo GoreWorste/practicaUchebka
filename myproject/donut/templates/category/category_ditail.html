@@ -1,0 +1,7 @@
+{% extends 'info.html' %}
+{% block content %}
+<h1>{{ category.name }}</h1>
+<p>{{ category.description }}</p>
+<a href="{% url 'category_update' category.pk %}">Изменить</a>
+<a href="{% url 'category_list' %}">Вернуться к списку категорий</a>
+{% endblock %}

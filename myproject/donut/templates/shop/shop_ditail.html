@@ -1,0 +1,12 @@
+{% extends 'info.html' %}
+{% block content %}
+<h1>{{ shop.name }}</h1>
+<p>{{ shop.description }}</p>
+<p>Адрес: {{ shop.address }}</p>
+<p>Телефон: {{ shop.phone }}</p>
+{% if shop.photo %}
+<img src="{{ shop.photo.url }}" alt="{{ shop.name }}">
+{% endif %}
+<a href="{% url 'shop_update' shop.pk %}">Изменить</a>
+<a href="{% url 'shop_list' %}">Вернуться к списку магазинов</a>
+{% endblock %}
