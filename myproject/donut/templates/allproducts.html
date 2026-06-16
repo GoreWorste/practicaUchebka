@@ -1,4 +1,13 @@
-{% extends 'info.html' %}
+{% extends 'base.html' %}
+
+{% block title_name %}Все товары{% endblock %}
+
+{% block subnav %}
+<nav>
+    <a href="{% url 'products' %}">К товарам</a>
+    <a href="{% url 'category' %}">Категории</a>
+</nav>
+{% endblock %}
 
 {% block content %}
 <h2>Все товары</h2>

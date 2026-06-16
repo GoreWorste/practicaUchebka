@@ -1,4 +1,5 @@
-{% extends 'info.html' %}
+{% extends 'base.html' %}
+{% block title_name %}{{ category.name }}{% endblock %}
 {% block content %}
 <h1>{{ category.name }}</h1>
 <p>{{ category.description }}</p>

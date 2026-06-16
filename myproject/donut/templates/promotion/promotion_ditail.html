@@ -1,10 +1,13 @@
-{% extends 'info.html' %}
+{% extends 'base.html' %}
+{% block title_name %}{{ promotion.name }}{% endblock %}
 {% block content %}
 <h1>{{ promotion.name }}</h1>
 <p>{{ promotion.description }}</p>
 <p>Скидка: {{ promotion.discount }}%</p>
 <p>Период: {{ promotion.start_date }} — {{ promotion.end_date }}</p>
 <p>Пончик: {{ promotion.donut }}</p>
-<a href="{% url 'promotion_update' promotion.pk %}">Изменить</a>
-<a href="{% url 'promotion_list' %}">Вернуться к списку акций</a>
+<p>
+    <a href="{% url 'promotion_update' promotion.pk %}">Изменить</a>
+    <a href="{% url 'promotion_list' %}">Вернуться к списку акций</a>
+</p>
 {% endblock %}

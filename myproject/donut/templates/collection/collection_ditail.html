@@ -1,10 +1,13 @@
-{% extends 'info.html' %}
+{% extends 'base.html' %}
+{% block title_name %}{{ collection.name }}{% endblock %}
 {% block content %}
 <h1>{{ collection.name }}</h1>
 <p>{{ collection.description }}</p>
 {% if collection.photo %}
 <img src="{{ collection.photo.url }}" alt="{{ collection.name }}">
 {% endif %}
-<a href="{% url 'collection_update' collection.pk %}">Изменить</a>
-<a href="{% url 'collection_list' %}">Вернуться к списку наборов</a>
+<p>
+    <a href="{% url 'collection_update' collection.pk %}">Изменить</a>
+    <a href="{% url 'collection_list' %}">Вернуться к списку наборов</a>
+</p>
 {% endblock %}
