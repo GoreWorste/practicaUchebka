@@ -1,3 +1,5 @@
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.shortcuts import render
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
 from django.urls import reverse_lazy
@@ -26,8 +28,7 @@ def products(request):
 
 
 def category_page(request):
-    from .models import category as category_model
-    categories = category_model.objects.all()
+    categories = category.objects.all()
     return render(request, 'category.html', {'categories': categories})
 
 
@@ -37,6 +38,7 @@ def allproducts(request):
     })
 
 
+@login_required
 def buscket(request):
     return render(request, 'buscket.html')
 
@@ -53,21 +55,24 @@ class DonutDetailView(DetailView):
     context_object_name = 'donut'
 
 
-class ClothesCreateView(CreateView):
+class ClothesCreateView(PermissionRequiredMixin, CreateView):
+    permission_required = 'donut.add_donut'
     model = donut
     form_class = donutForm
     template_name = 'colothes/colothes_from.html'
     success_url = reverse_lazy('donut_list')
 
 
-class ClothesUpdateView(UpdateView):
+class ClothesUpdateView(PermissionRequiredMixin, UpdateView):
+    permission_required = 'donut.change_donut'
     model = donut
     form_class = donutForm
     template_name = 'colothes/colothes_from.html'
     success_url = reverse_lazy('donut_list')
 
 
-class ClothesDeleteView(DeleteView):
+class ClothesDeleteView(PermissionRequiredMixin, DeleteView):
+    permission_required = 'donut.delete_donut'
     model = donut
     template_name = 'colothes/colothes_confirm_delite.html'
     success_url = reverse_lazy('donut_list')
@@ -85,21 +90,24 @@ class CategoryDetailView(DetailView):
     context_object_name = 'category'
 
 
-class CategoryCreateView(CreateView):
+class CategoryCreateView(PermissionRequiredMixin, CreateView):
+    permission_required = 'donut.add_category'
     model = category
     form_class = categoryForm
     template_name = 'category/category_from.html'
     success_url = reverse_lazy('category_list')
 
 
-class CategoryUpdateView(UpdateView):
+class CategoryUpdateView(PermissionRequiredMixin, UpdateView):
+    permission_required = 'donut.change_category'
     model = category
     form_class = categoryForm
     template_name = 'category/category_from.html'
     success_url = reverse_lazy('category_list')
 
 
-class CategoryDeleteView(DeleteView):
+class CategoryDeleteView(PermissionRequiredMixin, DeleteView):
+    permission_required = 'donut.delete_category'
     model = category
     template_name = 'category/category_confirm_delite.html'
     success_url = reverse_lazy('category_list')
@@ -117,21 +125,24 @@ class CollectionDetailView(DetailView):
     context_object_name = 'collection'
 
 
-class CollectionCreateView(CreateView):
+class CollectionCreateView(PermissionRequiredMixin, CreateView):
+    permission_required = 'donut.add_collection'
     model = collection
     form_class = collectionForm
     template_name = 'collection/collection_from.html'
     success_url = reverse_lazy('collection_list')
 
 
-class CollectionUpdateView(UpdateView):
+class CollectionUpdateView(PermissionRequiredMixin, UpdateView):
+    permission_required = 'donut.change_collection'
     model = collection
     form_class = collectionForm
     template_name = 'collection/collection_from.html'
     success_url = reverse_lazy('collection_list')
 
 
-class CollectionDeleteView(DeleteView):
+class CollectionDeleteView(PermissionRequiredMixin, DeleteView):
+    permission_required = 'donut.delete_collection'
     model = collection
     template_name = 'collection/collection_confirm_delite.html'
     success_url = reverse_lazy('collection_list')
@@ -149,21 +160,24 @@ class ShopDetailView(DetailView):
     context_object_name = 'shop'
 
 
-class ShopCreateView(CreateView):
+class ShopCreateView(PermissionRequiredMixin, CreateView):
+    permission_required = 'donut.add_shop'
     model = shop
     form_class = shopForm
     template_name = 'shop/shop_from.html'
     success_url = reverse_lazy('shop_list')
 
 
-class ShopUpdateView(UpdateView):
+class ShopUpdateView(PermissionRequiredMixin, UpdateView):
+    permission_required = 'donut.change_shop'
     model = shop
     form_class = shopForm
     template_name = 'shop/shop_from.html'
     success_url = reverse_lazy('shop_list')
 
 
-class ShopDeleteView(DeleteView):
+class ShopDeleteView(PermissionRequiredMixin, DeleteView):
+    permission_required = 'donut.delete_shop'
     model = shop
     template_name = 'shop/shop_confirm_delite.html'
     success_url = reverse_lazy('shop_list')
@@ -181,21 +195,24 @@ class PromotionDetailView(DetailView):
     context_object_name = 'promotion'
 
 
-class PromotionCreateView(CreateView):
+class PromotionCreateView(PermissionRequiredMixin, CreateView):
+    permission_required = 'donut.add_promotion'
     model = promotion
     form_class = promotionForm
     template_name = 'promotion/promotion_from.html'
     success_url = reverse_lazy('promotion_list')
 
 
-class PromotionUpdateView(UpdateView):
+class PromotionUpdateView(PermissionRequiredMixin, UpdateView):
+    permission_required = 'donut.change_promotion'
     model = promotion
     form_class = promotionForm
     template_name = 'promotion/promotion_from.html'
     success_url = reverse_lazy('promotion_list')
 
 
-class PromotionDeleteView(DeleteView):
+class PromotionDeleteView(PermissionRequiredMixin, DeleteView):
+    permission_required = 'donut.delete_promotion'
     model = promotion
     template_name = 'promotion/promotion_confirm_delite.html'
     success_url = reverse_lazy('promotion_list')

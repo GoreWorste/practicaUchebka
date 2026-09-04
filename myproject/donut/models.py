@@ -2,7 +2,6 @@ from django.db import models
 
 MAX_DLIN = 255
 
-
 class category(models.Model):
     name = models.CharField(max_length=MAX_DLIN, verbose_name='Наиминование')
     description = models.TextField(null=True, blank=True, verbose_name='Описание')
@@ -13,7 +12,6 @@ class category(models.Model):
     class Meta:
         verbose_name = 'категория'
         verbose_name_plural = 'категории'
-
 
 class collection(models.Model):
     name = models.CharField(max_length=MAX_DLIN, verbose_name='Наиминование')
@@ -26,7 +24,6 @@ class collection(models.Model):
     class Meta:
         verbose_name = 'набор'
         verbose_name_plural = 'наборы'
-
 
 class shop(models.Model):
     name = models.CharField(max_length=MAX_DLIN, verbose_name='Наиминование')
@@ -42,7 +39,6 @@ class shop(models.Model):
         verbose_name = 'магазин'
         verbose_name_plural = 'магазины'
 
-
 class supplier(models.Model):
     name = models.CharField(max_length=MAX_DLIN, verbose_name='Наиминование')
     phone = models.CharField(max_length=MAX_DLIN, verbose_name='телефон')
@@ -56,7 +52,6 @@ class supplier(models.Model):
         verbose_name = 'поставщик'
         verbose_name_plural = 'поставщики'
 
-
 class ingredient(models.Model):
     name = models.CharField(max_length=MAX_DLIN, verbose_name='Наиминование')
     description = models.TextField(null=True, blank=True, verbose_name='Описание')
@@ -69,7 +64,6 @@ class ingredient(models.Model):
     class Meta:
         verbose_name = 'ингредиент'
         verbose_name_plural = 'ингредиенты'
-
 
 class donut(models.Model):
     name = models.CharField(max_length=MAX_DLIN, verbose_name='Наиминование')
@@ -90,7 +84,6 @@ class donut(models.Model):
         verbose_name = 'пончик'
         verbose_name_plural = 'пончики'
 
-
 class promotion(models.Model):
     name = models.CharField(max_length=MAX_DLIN, verbose_name='Наиминование')
     description = models.TextField(null=True, blank=True, verbose_name='Описание')
@@ -105,7 +98,6 @@ class promotion(models.Model):
     class Meta:
         verbose_name = 'акция'
         verbose_name_plural = 'акции'
-
 
 class review(models.Model):
     author_name = models.CharField(max_length=MAX_DLIN, verbose_name='автор')

@@ -15,7 +15,9 @@
 <img src="{{ donut.photo.url }}" alt="{{ donut.name }}">
 {% endif %}
 <p>
+    {% if perms.donut.change_donut %}
     <a href="{% url 'donut_update' donut.pk %}">Изменить</a>
+    {% endif %}
     <a href="{% url 'donut_list' %}">Вернуться к списку пончиков</a>
 </p>
 {% endblock %}

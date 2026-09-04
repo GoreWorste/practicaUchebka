@@ -4,13 +4,19 @@
 
 {% block content %}
 <h1>Список акций</h1>
+{% if perms.donut.add_promotion %}
 <a href="{% url 'promotion_create' %}">Добавить акцию</a>
+{% endif %}
 <ul>
     {% for item in promotion_list %}
     <li>
         <a href="{% url 'promotion_detail' item.pk %}">{{ item.name }}</a>
+        {% if perms.donut.change_promotion %}
         <a href="{% url 'promotion_update' item.pk %}">Изменить</a>
+        {% endif %}
+        {% if perms.donut.delete_promotion %}
         <a href="{% url 'promotion_delete' item.pk %}">Удалить</a>
+        {% endif %}
     </li>
     {% empty %}
     <li>Пока нет записей</li>

@@ -4,13 +4,19 @@
 
 {% block content %}
 <h1>Список наборов</h1>
+{% if perms.donut.add_collection %}
 <a href="{% url 'collection_create' %}">Добавить набор</a>
+{% endif %}
 <ul>
     {% for item in collection_list %}
     <li>
         <a href="{% url 'collection_detail' item.pk %}">{{ item.name }}</a>
+        {% if perms.donut.change_collection %}
         <a href="{% url 'collection_update' item.pk %}">Изменить</a>
+        {% endif %}
+        {% if perms.donut.delete_collection %}
         <a href="{% url 'collection_delete' item.pk %}">Удалить</a>
+        {% endif %}
         {% if item.photo %}
         <img src="{{ item.photo.url }}" alt="{{ item.name }}" width="80">
         {% endif %}

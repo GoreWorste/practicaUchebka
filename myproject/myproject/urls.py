@@ -18,9 +18,14 @@ from django.contrib import admin
 from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
+from donut.auth_views import UserRegisterView, UserLoginView, UserLogoutView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('api/', include('donut.api_urls')),
+    path('accounts/register/', UserRegisterView.as_view(), name='register'),
+    path('accounts/login/', UserLoginView.as_view(), name='login'),
+    path('accounts/logout/', UserLogoutView.as_view(), name='logout'),
     path("", include("donut.urls"))
 ]
 

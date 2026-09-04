@@ -4,13 +4,19 @@
 
 {% block content %}
 <h1>Список пончиков</h1>
+{% if perms.donut.add_donut %}
 <a href="{% url 'donut_create' %}">Добавить пончик</a>
+{% endif %}
 <ul>
     {% for donut in donut_list %}
     <li>
         <a href="{% url 'donut_detail' donut.pk %}">{{ donut.name }}</a>
+        {% if perms.donut.change_donut %}
         <a href="{% url 'donut_update' donut.pk %}">Изменить</a>
+        {% endif %}
+        {% if perms.donut.delete_donut %}
         <a href="{% url 'donut_delete' donut.pk %}">Удалить</a>
+        {% endif %}
         {% if donut.photo %}
         <img src="{{ donut.photo.url }}" alt="{{ donut.name }}" width="80">
         {% endif %}
